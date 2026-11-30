@@ -1,0 +1,29 @@
+@startuml
+left to right direction
+
+actor "Читач" as Reader
+actor "Бібліотекар" as Librarian
+
+rectangle "Бібліотека" {
+  usecase "Взяти книгу" as TakeBook
+  usecase "Переглянути каталог" as Catalog
+  usecase "Записатися в чергу" as Queue
+  usecase "Продовжити видачу" as Renew
+  usecase "Переглянути свої видачі" as MyLoans
+  usecase "Прийняти повернення" as ReturnBook
+  usecase "Зареєструвати читача" as RegisterReader
+  usecase "Нарахувати штраф" as Fine
+}
+
+Reader --> Catalog
+Reader --> TakeBook
+Reader --> Queue
+Reader --> Renew
+Reader --> MyLoans
+Librarian --> ReturnBook
+Librarian --> RegisterReader
+Librarian --> Fine
+
+TakeBook ..> Catalog : <<include>>
+Queue ..> TakeBook : <<extend>>
+@enduml
